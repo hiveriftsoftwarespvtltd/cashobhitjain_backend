@@ -9,6 +9,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { BlogsModule } from './modules/blogs/blogs.module.js';
 import { InquiriesModule } from './modules/inquiries/inquiries.module.js';
+import { SeoModule } from './modules/seo/seo.module.js';
 import { UploadsModule } from './modules/uploads/uploads.module.js';
 
 @Module({
@@ -24,6 +25,7 @@ import { UploadsModule } from './modules/uploads/uploads.module.js';
     InquiriesModule,
     BlogsModule,
     UploadsModule,
+    SeoModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -9,6 +9,7 @@ import { AppModule } from './app.module.js';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor.js';
 import { TransformResponseInterceptor } from './common/interceptors/transform-response.interceptor.js';
+import { SeoService } from './modules/seo/seo.service.js';
 
 async function bootstrap() {
   const logger = new Logger('Bootstrap');
@@ -105,6 +106,22 @@ async function bootstrap() {
     optionsSuccessStatus: 204,
   });
 
+  // Root SEO endpoints (/sitemap.xml and /robots.txt)
+  const seoService = app.get(SeoService);
+  const httpAdapter = app.getHttpAdapter().getInstance();
+  httpAdapter.get('/sitemap.xml', async (_req: express.Request, res: express.Response) => {
+    const xml = await seoService.generateSitemapXml();
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.status(200).send(xml);
+  });
+  httpAdapter.get('/robots.txt', (_req: express.Request, res: express.Response) => {
+    const txt = seoService.generateRobotsTxt();
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.status(200).send(txt);
+  });
+
   // Global API Prefix with root excluded
   app.setGlobalPrefix(apiPrefix, {
     exclude: ['/'],
@@ -147,6 +164,7 @@ async function bootstrap() {
       .addTag('Inquiries', 'Client contact queries and lead management')
       .addTag('Blogs', 'Blog posts CRUD and publishing management')
       .addTag('Uploads', 'Image and media upload endpoints')
+      .addTag('SEO', 'Dynamic sitemap, robots.txt, and crawler metadata endpoints')
       .build();
 
     const document = SwaggerModule.createDocument(app, swaggerConfig);

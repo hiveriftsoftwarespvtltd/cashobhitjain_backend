@@ -2,6 +2,7 @@ export interface AppConfig {
   nodeEnv: string;
   port: number;
   apiPrefix: string;
+  siteUrl: string;
   corsOrigin: string | string[];
   database: {
     uri: string;
@@ -52,10 +53,19 @@ export default (): AppConfig => {
   const dbName =
     process.env.DB_NAME || process.env.MONGO_DB || 'Cashobhit_db';
 
+  const siteUrl = (
+    process.env.SITE_URL ||
+    process.env.PRODUCTION_URL ||
+    'https://cashobhitjain.com'
+  )
+    .trim()
+    .replace(/\/$/, '');
+
   return {
     nodeEnv: process.env.NODE_ENV || 'development',
     port: parseInt(process.env.PORT || '6002', 10),
     apiPrefix: process.env.API_PREFIX || 'api/v1',
+    siteUrl,
     corsOrigin,
     database: {
       uri:

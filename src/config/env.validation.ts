@@ -54,6 +54,18 @@ class EnvironmentVariables {
   @IsString()
   @IsOptional()
   JWT_SECRET?: string;
+
+  @IsString()
+  @IsOptional()
+  SITE_URL?: string;
+
+  @IsString()
+  @IsOptional()
+  PRODUCTION_URL?: string;
+
+  @IsString()
+  @IsOptional()
+  FRONTEND_URL?: string;
 }
 
 export function validateEnv(config: Record<string, unknown>) {
